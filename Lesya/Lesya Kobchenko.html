@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+    import { neon } from '@netlify/neon';
+const sql = neon(); // automatically uses env NETLIFY_DATABASE_URL
+const [post] = await sql`SELECT * FROM posts WHERE id = ${postId}`;
+<head>
+        <title>Леся Кобченко</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="css/lesyakob.css" >
+        <link rel="stylesheet" href="css/font.css" >
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap" rel="stylesheet">
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    let submenuTimeout;
+    let nestedTimeout;
+
+    document.querySelectorAll('.submenu-wrapper').forEach(wrapper => {
+        const submenu = wrapper.querySelector('.submenu');
+
+        wrapper.addEventListener('mouseenter', function() {
+            clearTimeout(submenuTimeout);
+            clearTimeout(nestedTimeout);
+            if (submenu) submenu.style.display = 'flex';
+        });
+
+        wrapper.addEventListener('mouseleave', function() {
+            submenuTimeout = setTimeout(() => {
+                if (submenu) {
+                    submenu.style.display = 'none';
+                    const nested = submenu.querySelector('.submenu-nested');
+                    if (nested) nested.style.display = 'none';
+                }
+            }, 1000); // затримка 2000 ms (2s)
+        });
+    });
+
+    // Для вкладеного підменю
+    document.querySelectorAll('.submenu-nested').forEach(nested => {
+        const parent = nested.closest('.submenu');
+        if (!parent) return;
+
+        nested.addEventListener('mouseenter', function() {
+            clearTimeout(submenuTimeout);
+            clearTimeout(nestedTimeout);
+            this.style.display = 'flex';
+        });
+
+        nested.addEventListener('mouseleave', function() {
+            nestedTimeout = setTimeout(() => {
+                this.style.display = 'none';
+            }, 1000); // затримка 2000 ms (2s)
+        });
+    });
+
+    // Для батьківського посилання Письменництво
+    document.querySelectorAll('.submenu > a:nth-child(1)').forEach(el => {
+        el.addEventListener('mouseenter', function() {
+            clearTimeout(submenuTimeout);
+            clearTimeout(nestedTimeout);
+            const nested = this.nextElementSibling;
+            if (nested && nested.classList.contains('submenu-nested')) {
+                nested.style.display = 'flex';
+            }
+        });
+
+        el.addEventListener('mouseleave', function() {
+            const nested = this.nextElementSibling;
+            if (nested && nested.classList.contains('submenu-nested')) {
+                nestedTimeout = setTimeout(() => {
+                    nested.style.display = 'none';
+                }, 1000); // затримка 2000 ms (2s)
+            }
+        });
+    });
+});
+</script>
+        </head>
+
+<body>
+<div class="container">
+    <header class="header">
+        <h1>Леся Кобченко</h1>
+    </header>
+<nav class="menu">
+    <a class="menu-item manpage" href="Lesya%20Kobchenko.html">Головна</a>
+    
+    <!-- Підменю для "Творчість" -->
+    <div class="submenu-wrapper">
+        <a class="menu-item creative" href="#">Творчість ▼</a>
+        <div class="submenu">
+            <a href="poems.html">Письменництво</a>
+            <div class="submenu-nested">
+                <a href="poems.html">Вірші</a>
+                <a href="stories.html">Повноцінні історії</a>
+            </div>
+            <a href="music.html">Музика</a>
+            <a href="https://www.youtube.com/@ravenshome_art">YouTube-канал</a>
+        </div>
+    </div>
+
+    <a class="menu-item bio" href="Біографія.html">Біографія</a>
+    <a class="menu-item gal" href="Галерея.html">Галерея</a>
+    <a class="menu-item cont" href="Контакти.html">Контакти</a>
+</nav>
+    <main class="main">
+        <section class="maint">
+                <iframe scr ="https://marble.worldlabs.ai/world/19db9900-7de0-4584-b13c-2208d08cfee7"></iframe&gt>;
+                
+            <h3>Життя під час війни бентежне. Це знають усі.</h3>
+                <p class="текст">Чому ж тоді під час війни я знайшла більше про себе – питання лише до тиші. Ніхто не знає, як і я сама. <br>Чи то через проводження більшої кількості часу наодинці з думками, чи то через ніч котру я бачу і відчуваю на своїй шкірі кожен день, чи то через природу, з якої можна черпати ідеї для творів безкінечно, чи то через те що я просто підліток. <br>А можливо, я просто повинна була це робити і, нарешті, це дійшло до мене.</p>
+            <h3>Початок</h3>
+                <p class="текст1">Починалась моя путь як поета, з легкого вірша про "Дівчину з золотим гребнем". Цей вірш не зберігся ніде, і єдиний рядок котрий я пам'ятаю це "приснился мне сон про девушку с золотым гребешком". Писала я його на жаль російською, як і деяка кількість віршів вже на цьому сайті. Бо з дитинства розмовляю цією мовою. Хоча, і вже перейшла на українську.</p>
+            <h3>Про малюнки</h3>
+                <p class="текст2">В мене багато малюнків. З самого дитинства. У 2019-2020 році я спробувала перейти у діджітал, проще качужи – спробувала малювати на комп'ютері. Але, моя удача тоді ще не прийшла. Час плив, малюнки ставали трохи кращими. Почалася війна, мені було нудно і я знов намагаюся малювати на комп'ютері. Перший раз, другий. На третій все вийшло і вже зараз, на момент 2024 в основному я малюю на комп'ютері</p>
+        
+        </section>
+    </main>
+
+    <aside class="sidebar">
+        <h4>Останні роботи</h4>
+        <ul class="recent-works">
+            <li><img src="леся комп.png" alt="робота 1"><span>Назва роботи 1</span></li>
+            <li><img src="background1.png" alt="робота 2"><span>Назва роботи 2</span></li>
+            <li><img src="images/work3.jpg" alt="робота 3"><span>Назва роботи 3</span></li>
+        </ul>
+    </aside>
+
+    <footer class="footer">
+        <p>Веселої путі у мій світ!</p>
+        <p>&copy; 2025 Леся Кобченко. Всі права захищені.</p>
+    </footer>
+</div>
+</body>
+</html>
